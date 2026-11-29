@@ -13,11 +13,15 @@ import java.util.Arrays;
 public class HDB3 {
     
     public String[] CalcularHDB3(int[] arreglo){
+        return CalcularHDB3(arreglo, "-", 0);
+    }
+
+    public String[] CalcularHDB3(int[] arreglo, String ultimoSignoInicial, int paridadInicial){
         String[] arregloHDB3 = new String[arreglo.length];
         Arrays.fill(arregloHDB3, "0");
 
-        int contadorUnos = 0;
-        String ultimoSigno = "-";
+        int contadorUnos = paridadInicial;
+        String ultimoSigno = ultimoSignoInicial;
 
         int i = 0;
 

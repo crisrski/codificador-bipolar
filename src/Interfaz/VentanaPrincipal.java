@@ -10,7 +10,6 @@ import Codificadores.B8ZS;
 import Logica.PanelGrafico;
 import java.awt.Image;
 import javax.swing.ImageIcon;
-import javax.swing.JTextField;
 import Logica.RandomMio;
 
 /**
@@ -38,7 +37,6 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
         
         PrepararGraficos();
         ValidarTrenBits();
-        
     }
 
     /**
@@ -68,9 +66,9 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         btnRandom = new javax.swing.JButton();
-        jSpinner1 = new javax.swing.JSpinner();
-        jSpinner2 = new javax.swing.JSpinner();
-        jSpinner3 = new javax.swing.JSpinner();
+        spinnerHDB3ParImpar = new javax.swing.JSpinner();
+        spinnerHDB3NegativoPositivo = new javax.swing.JSpinner();
+        spinnerB8ZS = new javax.swing.JSpinner();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(51, 51, 51));
@@ -198,11 +196,17 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
         btnRandom.setText("Tren de Bits Random");
         btnRandom.addActionListener(this::btnRandomActionPerformed);
 
-        jSpinner1.setModel(new javax.swing.SpinnerListModel(new String[] {"Par", "Impar"}));
+        spinnerHDB3ParImpar.setModel(new javax.swing.SpinnerListModel(new String[] {"Par", "Impar"}));
+        spinnerHDB3ParImpar.setAutoscrolls(true);
+        spinnerHDB3ParImpar.setEditor(new javax.swing.JSpinner.ListEditor(spinnerHDB3ParImpar));
+        spinnerHDB3ParImpar.addChangeListener(this::spinnerHDB3ParImparStateChanged);
 
-        jSpinner2.setModel(new javax.swing.SpinnerListModel(new String[] {"Negativo", "Positivo"}));
+        spinnerHDB3NegativoPositivo.setModel(new javax.swing.SpinnerListModel(new String[] {"Positivo", "Negativo"}));
+        spinnerHDB3NegativoPositivo.addChangeListener(this::spinnerHDB3NegativoPositivoStateChanged);
 
-        jSpinner3.setModel(new javax.swing.SpinnerListModel(new String[] {"Negativo", "Positivo"}));
+        spinnerB8ZS.setModel(new javax.swing.SpinnerListModel(new String[] {"Positivo", "Negativo"}));
+        spinnerB8ZS.setEditor(new javax.swing.JSpinner.ListEditor(spinnerB8ZS));
+        spinnerB8ZS.addChangeListener(this::spinnerB8ZSStateChanged);
 
         javax.swing.GroupLayout ContenedorLayout = new javax.swing.GroupLayout(Contenedor);
         Contenedor.setLayout(ContenedorLayout);
@@ -233,13 +237,13 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
                         .addGroup(ContenedorLayout.createSequentialGroup()
                             .addComponent(HDB3, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(spinnerHDB3ParImpar, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(18, 18, 18)
-                            .addComponent(jSpinner2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(spinnerHDB3NegativoPositivo, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGroup(ContenedorLayout.createSequentialGroup()
                             .addComponent(B8ZS, javax.swing.GroupLayout.PREFERRED_SIZE, 399, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jSpinner3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(spinnerB8ZS, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(85, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ContenedorLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -269,15 +273,15 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
                 .addGroup(ContenedorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(HDB3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2)
-                    .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jSpinner2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(spinnerHDB3ParImpar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(spinnerHDB3NegativoPositivo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(panelGraficoHDB3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
                 .addGroup(ContenedorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(B8ZS, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3)
-                    .addComponent(jSpinner3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(spinnerB8ZS, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(panelB8ZS, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14))
@@ -344,6 +348,20 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
         Calcular();
         // TODO add your handling code here:
     }//GEN-LAST:event_btnRandomActionPerformed
+
+    private void spinnerHDB3ParImparStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spinnerHDB3ParImparStateChanged
+        ActualizarHDB3();
+    }//GEN-LAST:event_spinnerHDB3ParImparStateChanged
+
+    private void spinnerHDB3NegativoPositivoStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spinnerHDB3NegativoPositivoStateChanged
+        ActualizarHDB3();
+        // TODO add your handling code here:
+    }//GEN-LAST:event_spinnerHDB3NegativoPositivoStateChanged
+
+    private void spinnerB8ZSStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spinnerB8ZSStateChanged
+        ActualizarB8ZS();
+        // TODO add your handling code here:
+    }//GEN-LAST:event_spinnerB8ZSStateChanged
     
     private void CargarConfiguracion(){
         setLocationRelativeTo(null);
@@ -353,28 +371,6 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
     public void CargarIcono(){
         Image icon = new ImageIcon(getClass().getResource("/Recursos/icono.png")).getImage();
         setIconImage(icon);
-    }
-
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
     }
     
     public void LimpiarTrenField(){
@@ -420,6 +416,51 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
         graficoAMI.AsignarSignos(trenBits, resultadoAMI);
         graficoHDB3.AsignarSignos(trenBits, resultadoHDB3);
         graficoB8ZS.AsignarSignos(trenBits, resultadoB8ZS);
+        ActualizarHDB3();
+        ActualizarB8ZS();
+    }
+
+    private int[] ObtenerTrenBits() {
+        String entrada = TrenField.getText();
+        if (entrada.isEmpty()) return null;
+
+        int[] trenBits = new int[entrada.length()];
+        for (int i = 0; i < entrada.length(); i++) {
+            trenBits[i] = Character.getNumericValue(entrada.charAt(i));
+        }
+        return trenBits;
+    }
+
+    private void ActualizarHDB3() {
+        int[] trenBits = ObtenerTrenBits();
+        if (trenBits == null) return;
+
+        int paridadInicial = "Impar".equals(spinnerHDB3ParImpar.getValue()) ? 1 : 0;
+        String[] signos = codificadorHDB3.CalcularHDB3(trenBits, "-", paridadInicial);
+        
+        if ("Positivo".equals(spinnerHDB3NegativoPositivo.getValue())) invertirSignos(signos);
+            HDB3.setText(String.join(" ", signos));
+            
+        graficoHDB3.AsignarSignos(trenBits, signos);
+    }
+
+    private void ActualizarB8ZS() {
+        int[] trenBits = ObtenerTrenBits();
+        if (trenBits == null) return;
+
+        String[] signos = codificadorB8ZS.CalcularB8ZS(trenBits);
+        
+        if ("Positivo".equals(spinnerB8ZS.getValue())) invertirSignos(signos);
+            B8ZS.setText(String.join(" ", signos));
+            
+        graficoB8ZS.AsignarSignos(trenBits, signos);
+    }
+
+    private void invertirSignos(String[] signos) {
+        for (int i = 0; i < signos.length; i++) {
+            if ("+".equals(signos[i])) signos[i] = "-";
+            else if ("-".equals(signos[i])) signos[i] = "+";
+        }
     }
   
     public void ValidarTrenBits() {
@@ -463,11 +504,11 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JSpinner jSpinner1;
-    private javax.swing.JSpinner jSpinner2;
-    private javax.swing.JSpinner jSpinner3;
     private javax.swing.JPanel panelB8ZS;
     private javax.swing.JPanel panelGraficoAMI;
     private javax.swing.JPanel panelGraficoHDB3;
+    private javax.swing.JSpinner spinnerB8ZS;
+    private javax.swing.JSpinner spinnerHDB3NegativoPositivo;
+    private javax.swing.JSpinner spinnerHDB3ParImpar;
     // End of variables declaration//GEN-END:variables
 }

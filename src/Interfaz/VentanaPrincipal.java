@@ -201,10 +201,10 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
         spinnerHDB3ParImpar.setEditor(new javax.swing.JSpinner.ListEditor(spinnerHDB3ParImpar));
         spinnerHDB3ParImpar.addChangeListener(this::spinnerHDB3ParImparStateChanged);
 
-        spinnerHDB3NegativoPositivo.setModel(new javax.swing.SpinnerListModel(new String[] {"Positivo", "Negativo"}));
+        spinnerHDB3NegativoPositivo.setModel(new javax.swing.SpinnerListModel(new String[] {"Negativo", "Positivo"}));
         spinnerHDB3NegativoPositivo.addChangeListener(this::spinnerHDB3NegativoPositivoStateChanged);
 
-        spinnerB8ZS.setModel(new javax.swing.SpinnerListModel(new String[] {"Positivo", "Negativo"}));
+        spinnerB8ZS.setModel(new javax.swing.SpinnerListModel(new String[] {"Negativo", "Positivo"}));
         spinnerB8ZS.setEditor(new javax.swing.JSpinner.ListEditor(spinnerB8ZS));
         spinnerB8ZS.addChangeListener(this::spinnerB8ZSStateChanged);
 
@@ -435,10 +435,10 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
         int[] trenBits = ObtenerTrenBits();
         if (trenBits == null) return;
 
-        int paridadInicial = "Impar".equals(spinnerHDB3ParImpar.getValue()) ? 1 : 0;
+        int paridadInicial = "Par".equals(spinnerHDB3ParImpar.getValue()) ? 1 : 0;
         String[] signos = codificadorHDB3.CalcularHDB3(trenBits, "-", paridadInicial);
         
-        if ("Positivo".equals(spinnerHDB3NegativoPositivo.getValue())) invertirSignos(signos);
+        if ("Negativo".equals(spinnerHDB3NegativoPositivo.getValue())) invertirSignos(signos);
             HDB3.setText(String.join(" ", signos));
             
         graficoHDB3.AsignarSignos(trenBits, signos);
@@ -450,7 +450,7 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
 
         String[] signos = codificadorB8ZS.CalcularB8ZS(trenBits);
         
-        if ("Positivo".equals(spinnerB8ZS.getValue())) invertirSignos(signos);
+        if ("Negativo".equals(spinnerB8ZS.getValue())) invertirSignos(signos);
             B8ZS.setText(String.join(" ", signos));
             
         graficoB8ZS.AsignarSignos(trenBits, signos);

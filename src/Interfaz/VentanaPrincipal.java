@@ -369,7 +369,7 @@ public final class VentanaPrincipal extends javax.swing.JFrame {
     }
     
     public void CargarIcono(){
-        Image icon = new ImageIcon(getClass().getResource("/Recursos/icono.png")).getImage();
+        Image icon = new ImageIcon(getClass().getResource("/icono.png")).getImage();
         setIconImage(icon);
     }
     
